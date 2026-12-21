@@ -8,7 +8,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans:  ['var(--font-jakarta, "Plus Jakarta Sans")', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans:  ['var(--font-sans, "Atkinson Hyperlegible")', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       colors: {
         'warm-bg':    '#F5F2F7',

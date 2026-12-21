@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import SlingshotLogo from '@/components/SlingshotLogo';
-import { BrowserFrame } from '@/components/ProductMockups';
 
 // /parent was retired in the app (slingshot-iep #1022); /iep shows the
 // email sign-in to anyone signed out. track=iep attributes the sign-up.
@@ -121,113 +120,76 @@ function ProContactForm({ className = '' }: { className?: string }) {
   );
 }
 
-type Slide = {
-  label: string;
+type Feature = {
   heading: string;
   body: string;
   cta: string;
   screenshot: string;
+  alt: string;
   mobileScreenshot?: string;
 };
 
-const WEB_SLIDES: Slide[] = [
+const FEATURES: Feature[] = [
   {
-    label: 'YOUR IEP, ORGANIZED',
-    heading: 'The IEP is written for the district, not for you.',
-    body: 'Upload it and Slingshot reads it back to you: every goal, service, and accommodation, in plain language. No more flipping through 24 loose pages the night before. That energy goes to your child.',
+    heading: 'Read your child\u2019s IEP in plain language.',
+    body: 'Upload it and Slingshot reads it back to you: every goal, service, and accommodation, in plain language, with the page each one came from. No more flipping through 24 loose pages the night before.',
     cta: 'Try it with your IEP',
     screenshot: '/web/screenshot-confirm-iep.png',
+    alt: 'Slingshot showing an IEP\u2019s accommodations in plain language',
   },
   {
-    label: 'STAY ON TOP OF THE CHAOS',
     heading: 'You deserve to feel all caught up.',
     body: 'Progress reports arrive on the school\'s schedule, therapy updates on another, and email whenever someone remembers. Slingshot pulls them into one status you can trust. When it says Looking good, it means it.',
     cta: 'Try it with your IEP',
     screenshot: '/web/screenshot-chaos-dashboard.png',
+    alt: 'Slingshot dashboard bringing progress reports and therapy updates together',
   },
   {
-    label: 'YOUR STORY',
     heading: 'What you see at home belongs in the meeting.',
-    body: 'Log daily observations on your phone. Connect therapy notes and progress reports. Slingshot carries it all into your meeting prep, so the team hears the full picture, not just the school\'s version.',
+    body: 'Log daily observations on your phone. Connect therapy notes and progress reports. Slingshot carries it all into your meeting prep, so the team hears what you see at home alongside what the school reports.',
     cta: 'Build your story',
     screenshot: '/web/screenshot-your-story-web.png',
     mobileScreenshot: '/web/screenshot-your-story-mobile.png',
+    alt: 'Slingshot meeting prep built from a parent\u2019s observations',
   },
 ];
 
-function WebAppCarousel() {
-  const [idx, setIdx] = useState(0);
-  const s = WEB_SLIDES[idx] as typeof WEB_SLIDES[number];
-
+function Screenshot({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
   return (
-    <div>
-      {/* Header row */}
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
-        <div>
-          <p className="text-sm font-bold uppercase tracking-widest text-[#5B3F8C] mb-3">{s.label}</p>
-          <p className="text-2xl font-bold leading-snug max-w-sm">{s.heading}</p>
-        </div>
-        <div className="flex items-center gap-4 shrink-0">
-          {/* Slide controls */}
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setIdx(i => Math.max(0, i - 1))}
-              disabled={idx === 0}
-              className="w-8 h-8 rounded-full border border-[#E2DCE8] flex items-center justify-center disabled:opacity-25 hover:bg-[#F5F2F7] transition-colors"
-              aria-label="Previous"
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt={alt} className={`block w-full rounded-md border border-[#DDD5E6] bg-white ${className}`} />
+  );
+}
+
+function FeatureList() {
+  return (
+    <div className="space-y-24">
+      {FEATURES.map((f, i) => (
+        <div
+          key={f.heading}
+          className="grid gap-8 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-14 items-start"
+        >
+          <div className={i % 2 === 1 ? 'lg:order-2' : ''}>
+            <h2 className="text-2xl sm:text-3xl font-bold leading-snug mb-4">{f.heading}</h2>
+            <p className="text-base text-[#4A3F5C] leading-relaxed mb-6">{f.body}</p>
+            <a
+              href={SIGNIN_URL}
+              className="inline-flex items-center gap-1.5 text-base font-bold text-[#5B3F8C] underline underline-offset-4 decoration-2 hover:text-[#48306F]"
             >
-              <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 3L5 8l5 5"/></svg>
-            </button>
-            <span className="text-xs text-[#6E6290] tabular-nums w-8 text-center">{idx + 1} / {WEB_SLIDES.length}</span>
-            <button
-              onClick={() => setIdx(i => Math.min(WEB_SLIDES.length - 1, i + 1))}
-              disabled={idx === WEB_SLIDES.length - 1}
-              className="w-8 h-8 rounded-full border border-[#E2DCE8] flex items-center justify-center disabled:opacity-25 hover:bg-[#F5F2F7] transition-colors"
-              aria-label="Next"
-            >
-              <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3l5 5-5 5"/></svg>
-            </button>
+              {f.cta}
+              <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
           </div>
-          <a
-            href={SIGNIN_URL}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold bg-[#5B3F8C] text-white hover:bg-[#48306F] transition-colors rounded-lg px-4 py-2"
-          >
-            {s.cta}
-            <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-          </a>
+          {f.mobileScreenshot ? (
+            <div className={`flex gap-3 items-end ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
+              <Screenshot src={f.mobileScreenshot} alt="Slingshot mobile app" className="!w-[28%] shrink-0" />
+              <Screenshot src={f.screenshot} alt={f.alt} className="flex-1 !w-auto min-w-0" />
+            </div>
+          ) : (
+            <Screenshot src={f.screenshot} alt={f.alt} className={i % 2 === 1 ? 'lg:order-1' : ''} />
+          )}
         </div>
-      </div>
-
-      <p className="text-base text-[#4A3F5C] leading-relaxed mb-6 max-w-lg">{s.body}</p>
-
-      {/* Slide content */}
-      {s.mobileScreenshot ? (
-        <div className="flex gap-3 items-end">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={s.mobileScreenshot} alt="mobile app" className="w-[28%] shrink-0 rounded-2xl shadow-md" />
-          <BrowserFrame className="flex-1">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.screenshot} alt={s.label} className="w-full block" />
-          </BrowserFrame>
-        </div>
-      ) : s.screenshot ? (
-        <BrowserFrame className="w-full">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={s.screenshot} alt={s.label} className="w-full block" />
-        </BrowserFrame>
-      ) : null}
-
-      {/* Dot indicators */}
-      <div className="flex gap-1.5 mt-5">
-        {WEB_SLIDES.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setIdx(i)}
-            className={`w-1.5 h-1.5 rounded-full transition-colors ${i === idx ? 'bg-[#5B3F8C]' : 'bg-[#E2DCE8]'}`}
-            aria-label={`Go to slide ${i + 1}`}
-          />
-        ))}
-      </div>
+      ))}
     </div>
   );
 }
@@ -259,14 +221,13 @@ const team = [
   },
 ];
 
-function TeamCarousel() {
-  const [idx, setIdx] = useState(0);
+function TeamList() {
   return (
     <div>
       {/* Cards */}
-      <div className="flex gap-5 overflow-x-auto pb-2 snap-x snap-mandatory scrollbar-none">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {team.map((p) => (
-          <div key={p.name} className="snap-start shrink-0 w-64 bg-white rounded-2xl border border-[#E2DCE8] p-5 flex flex-col gap-4">
+          <div key={p.name} className="bg-white rounded-md border border-[#E2DCE8] p-5 flex flex-col gap-4">
             {p.photo ? (
               <img
                 src={p.photo}
@@ -288,13 +249,6 @@ function TeamCarousel() {
             </div>
           </div>
         ))}
-        {/* Placeholder */}
-        <div className="snap-start shrink-0 w-64 bg-[#FAF8FB] rounded-2xl border border-dashed border-[#E2DCE8] p-5 flex flex-col items-center justify-center gap-2 text-center">
-          <div className="w-24 h-24 rounded-full bg-[#EFEBF2] flex items-center justify-center">
-            <span className="text-[#ADA3BC] text-2xl">+</span>
-          </div>
-          <p className="text-sm text-[#ADA3BC]">More coming soon</p>
-        </div>
       </div>
     </div>
   );
@@ -320,7 +274,7 @@ export default function HomePage() {
 
       {/* Hero */}
       <section className="mx-auto max-w-5xl px-6 pt-16 sm:pt-20 pb-24">
-        <h1 className="text-5xl sm:text-6xl font-extrabold leading-[1.06] tracking-tight text-balance max-w-3xl mb-10">
+        <h1 className="text-5xl sm:text-6xl font-bold leading-[1.08] text-balance max-w-3xl mb-10">
           No parent should walk into an IEP meeting alone.
         </h1>
 
@@ -328,8 +282,8 @@ export default function HomePage() {
           {/* Promise and action */}
           <div>
             <p className="text-lg text-[#4A3F5C] leading-relaxed max-w-md mb-8">
-              Upload the IEP. Log what you see at home. Walk into the meeting with a record
-              instead of a worry.
+              Upload the IEP and log what you notice at home. Slingshot ties your notes to each
+              goal, so you walk into the meeting with a record.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 max-w-md">
@@ -361,9 +315,7 @@ export default function HomePage() {
 
           {/* Who is behind this */}
           <aside className="w-full lg:w-[22rem] bg-white rounded-2xl border border-[#E2DCE8] p-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#6E6290] mb-4">
-              Built by
-            </p>
+            <p className="text-sm font-bold text-[#2E2443] mb-4">Built by</p>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
                 <img
@@ -404,16 +356,14 @@ export default function HomePage() {
       <section id="product" className="border-t border-[#E6E0EC] py-20 bg-white">
         <div className="mx-auto max-w-5xl px-6">
 
-          {/* Web app carousel */}
           <div className="mb-24">
-            <WebAppCarousel />
+            <FeatureList />
           </div>
 
           {/* Feature: Mobile — parent observations */}
           <div className="border-t border-[#EFEBF2] pt-20">
-            <p className="text-sm font-bold uppercase tracking-widest text-[#6E6290] mb-3">Only in the mobile app</p>
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
-              <p className="text-2xl font-bold leading-snug max-w-md">You know your child better than anyone in that room.</p>
+              <h2 className="text-2xl sm:text-3xl font-bold leading-snug max-w-md">You know your child better than anyone in that room.</h2>
               <TextMeForm />
             </div>
 
@@ -439,7 +389,7 @@ export default function HomePage() {
                 </p>
                 <div>
                   <p className="text-sm font-semibold mb-1">Your observations, connected to their goals.</p>
-                  <p className="text-sm text-[#5A5068] leading-relaxed">Slingshot maps your notes to IEP goals over time, so you don't just show up with feelings. You show up with a record.</p>
+                  <p className="text-sm text-[#5A5068] leading-relaxed">Slingshot maps your notes to IEP goals over time, so you come to the meeting with a record of what you have seen.</p>
                 </div>
                 <div>
                   <p className="text-sm font-semibold mb-1">The evidence that changes the IEP.</p>
@@ -455,7 +405,7 @@ export default function HomePage() {
       {/* Advocates / professionals */}
       <section id="advocates" className="bg-[#FAF8FB] border-t border-[#E6E0EC] py-20">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="text-2xl font-bold mb-4 max-w-sm leading-snug">For advocates, teachers, or professionals.</p>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4 max-w-sm leading-snug">For advocates, teachers, or professionals.</h2>
           <p className="text-base text-[#5A5068] leading-relaxed max-w-sm mb-6">
             If you carry a caseload of families through IEPs, we want to build around how you already work. Leave your email and Rob will reach out personally.
           </p>
@@ -463,12 +413,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* About — team carousel */}
+      {/* About: the team */}
       <section id="about" className="border-t border-[#E6E0EC] py-20">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="text-2xl font-bold mb-2">We've been in your seat.</p>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-2">We've been in your seat.</h2>
           <p className="text-sm text-[#6E6290] mb-8">The team that built Slingshot has sat on both sides of the IEP table.</p>
-          <TeamCarousel />
+          <TeamList />
         </div>
       </section>
 
