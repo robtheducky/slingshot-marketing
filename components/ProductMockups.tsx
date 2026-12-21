@@ -49,8 +49,7 @@ export function BrowserFrame({ children, className = '' }: { children: React.Rea
 function SlingshotHeader() {
   return (
     <div className="px-4 pt-4 pb-3 border-b border-[#EFEBF2]">
-      <p className="text-[#2E2443] font-extrabold text-lg tracking-tight leading-none">slingshot</p>
-      <p className="text-[8px] font-bold text-[#6E6290] tracking-[.12em] uppercase mt-0.5">Your Child's IEP, Organized</p>
+      <p className="text-[#2E2443] font-extrabold text-lg tracking-tight leading-none">slingshot<span className="font-bold opacity-70"> IEP</span></p>
     </div>
   );
 }
