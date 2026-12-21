@@ -49,12 +49,12 @@ function TextMeForm({ className = '' }: { className?: string }) {
           value={phone}
           onChange={e => setPhone(e.target.value)}
           placeholder="Your phone number"
-          className="rounded-lg border border-[#E8DFD0] bg-white text-[#2F2F2F] placeholder-[#C4B9A8] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:border-[#9FB7C8] focus:ring-[#9FB7C8]/20 w-44"
+          className="rounded-lg border border-[#E2DCE8] bg-white text-[#2E2443] placeholder-[#B7AEC4] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:border-[#6E6290] focus:ring-[#6E6290]/20 w-44"
         />
         <button
           type="submit"
           disabled={status === 'submitting' || !phone.trim()}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold bg-[#9FB7C8] text-white hover:bg-[#8BA5B5] disabled:opacity-50 transition-colors whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold bg-[#6E6290] text-white hover:bg-[#5E5480] disabled:opacity-50 transition-colors whitespace-nowrap"
         >
           <svg className="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
             <rect x="5" y="1.5" width="10" height="17" rx="2" />
@@ -63,9 +63,9 @@ function TextMeForm({ className = '' }: { className?: string }) {
           {status === 'submitting' ? 'Sending…' : 'Text me the app'}
         </button>
       </form>
-      <p className="text-xs text-[#B8AFA5] max-w-xs leading-relaxed">
+      <p className="text-xs text-[#ADA3BC] max-w-xs leading-relaxed">
         By submitting, you agree to receive one text message with a link to the app. Msg and data rates may apply. Reply STOP to opt out, HELP for help. See our{' '}
-        <Link href="/privacy" className="underline hover:text-[#9B9086]">Privacy Policy</Link>.
+        <Link href="/privacy" className="underline hover:text-[#6E6290]">Privacy Policy</Link>.
       </p>
     </div>
   );
@@ -104,12 +104,12 @@ function ProContactForm({ className = '' }: { className?: string }) {
           value={email}
           onChange={e => setEmail(e.target.value)}
           placeholder="your@email.com"
-          className="flex-1 rounded-lg border border-[#E8DFD0] bg-white text-[#2F2F2F] placeholder-[#C4B9A8] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:border-[#D97706] focus:ring-[#D97706]/20"
+          className="flex-1 rounded-lg border border-[#E2DCE8] bg-white text-[#2E2443] placeholder-[#B7AEC4] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:border-[#5B3F8C] focus:ring-[#5B3F8C]/20"
         />
         <button
           type="submit"
           disabled={status === 'submitting' || !email.trim()}
-          className="rounded-lg px-5 py-2.5 text-sm font-semibold bg-[#D97706] text-white hover:bg-[#B45309] disabled:opacity-50 transition-colors whitespace-nowrap"
+          className="rounded-lg px-5 py-2.5 text-sm font-semibold bg-[#5B3F8C] text-white hover:bg-[#48306F] disabled:opacity-50 transition-colors whitespace-nowrap"
         >
           {status === 'submitting' ? 'Sending...' : 'Get in touch'}
         </button>
@@ -164,7 +164,7 @@ function WebAppCarousel() {
       {/* Header row */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
         <div>
-          <p className="text-sm font-bold uppercase tracking-widest text-[#D97706] mb-3">{s.label}</p>
+          <p className="text-sm font-bold uppercase tracking-widest text-[#5B3F8C] mb-3">{s.label}</p>
           <p className="text-2xl font-bold leading-snug max-w-sm">{s.heading}</p>
         </div>
         <div className="flex items-center gap-4 shrink-0">
@@ -173,16 +173,16 @@ function WebAppCarousel() {
             <button
               onClick={() => setIdx(i => Math.max(0, i - 1))}
               disabled={idx === 0}
-              className="w-8 h-8 rounded-full border border-[#E8DFD0] flex items-center justify-center disabled:opacity-25 hover:bg-[#FAF7F2] transition-colors"
+              className="w-8 h-8 rounded-full border border-[#E2DCE8] flex items-center justify-center disabled:opacity-25 hover:bg-[#F5F2F7] transition-colors"
               aria-label="Previous"
             >
               <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 3L5 8l5 5"/></svg>
             </button>
-            <span className="text-xs text-[#9B9086] tabular-nums w-8 text-center">{idx + 1} / {WEB_SLIDES.length}</span>
+            <span className="text-xs text-[#6E6290] tabular-nums w-8 text-center">{idx + 1} / {WEB_SLIDES.length}</span>
             <button
               onClick={() => setIdx(i => Math.min(WEB_SLIDES.length - 1, i + 1))}
               disabled={idx === WEB_SLIDES.length - 1}
-              className="w-8 h-8 rounded-full border border-[#E8DFD0] flex items-center justify-center disabled:opacity-25 hover:bg-[#FAF7F2] transition-colors"
+              className="w-8 h-8 rounded-full border border-[#E2DCE8] flex items-center justify-center disabled:opacity-25 hover:bg-[#F5F2F7] transition-colors"
               aria-label="Next"
             >
               <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3l5 5-5 5"/></svg>
@@ -190,7 +190,7 @@ function WebAppCarousel() {
           </div>
           <a
             href={SIGNIN_URL}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold bg-[#D97706] text-white hover:bg-[#B45309] transition-colors rounded-lg px-4 py-2"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold bg-[#5B3F8C] text-white hover:bg-[#48306F] transition-colors rounded-lg px-4 py-2"
           >
             {s.cta}
             <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
@@ -198,7 +198,7 @@ function WebAppCarousel() {
         </div>
       </div>
 
-      <p className="text-base text-[#4B4540] leading-relaxed mb-6 max-w-lg">{s.body}</p>
+      <p className="text-base text-[#4A3F5C] leading-relaxed mb-6 max-w-lg">{s.body}</p>
 
       {/* Slide content */}
       {s.mobileScreenshot ? (
@@ -223,7 +223,7 @@ function WebAppCarousel() {
           <button
             key={i}
             onClick={() => setIdx(i)}
-            className={`w-1.5 h-1.5 rounded-full transition-colors ${i === idx ? 'bg-[#D97706]' : 'bg-[#E8DFD0]'}`}
+            className={`w-1.5 h-1.5 rounded-full transition-colors ${i === idx ? 'bg-[#5B3F8C]' : 'bg-[#E2DCE8]'}`}
             aria-label={`Go to slide ${i + 1}`}
           />
         ))}
@@ -238,7 +238,7 @@ const team = [
     name: 'Rob Martin',
     role: 'Co-founder',
     bio: 'Rob is a healthcare product leader and the parent of a child with a disability. He has spent over 10 years designing and building person-centered technology and operational processes for Medicaid and Medicare patients at Kaiser Permanente, Aledade, and Heyday Health. Rob holds an MPH from Yale.',
-    color: '#D97706',
+    color: '#5B3F8C',
     photo: '/team/rob-martin.jpg',
   },
   {
@@ -246,7 +246,7 @@ const team = [
     name: 'Maddie Magnusson',
     role: 'Co-founder',
     bio: 'Maddie is a social-emotional learning specialist who has sat in more than 50 IEP meetings across DC, Maryland, and Virginia. Across her career in social learning and direct support roles, she has supported students with neurodiverse needs ages 4 to 22 in school, home, and community settings. Maddie holds an MS in Behavioral Psychology from Pepperdine University.',
-    color: '#9FB7C8',
+    color: '#6E6290',
     photo: '/team/maddie-magnusson.jpg',
   },
   {
@@ -266,7 +266,7 @@ function TeamCarousel() {
       {/* Cards */}
       <div className="flex gap-5 overflow-x-auto pb-2 snap-x snap-mandatory scrollbar-none">
         {team.map((p) => (
-          <div key={p.name} className="snap-start shrink-0 w-64 bg-white rounded-2xl border border-[#E8DFD0] p-5 flex flex-col gap-4">
+          <div key={p.name} className="snap-start shrink-0 w-64 bg-white rounded-2xl border border-[#E2DCE8] p-5 flex flex-col gap-4">
             {p.photo ? (
               <img
                 src={p.photo}
@@ -282,18 +282,18 @@ function TeamCarousel() {
               </div>
             )}
             <div>
-              <p className="font-bold text-[#2F2F2F]">{p.name}</p>
-              <p className="text-xs text-[#9B9086] mb-2">{p.role}</p>
-              <p className="text-sm text-[#6B6B6B] leading-relaxed">{p.bio}</p>
+              <p className="font-bold text-[#2E2443]">{p.name}</p>
+              <p className="text-xs text-[#6E6290] mb-2">{p.role}</p>
+              <p className="text-sm text-[#5A5068] leading-relaxed">{p.bio}</p>
             </div>
           </div>
         ))}
         {/* Placeholder */}
-        <div className="snap-start shrink-0 w-64 bg-[#FDFBF8] rounded-2xl border border-dashed border-[#E8DFD0] p-5 flex flex-col items-center justify-center gap-2 text-center">
-          <div className="w-24 h-24 rounded-full bg-[#F0EBE3] flex items-center justify-center">
-            <span className="text-[#B8AFA5] text-2xl">+</span>
+        <div className="snap-start shrink-0 w-64 bg-[#FAF8FB] rounded-2xl border border-dashed border-[#E2DCE8] p-5 flex flex-col items-center justify-center gap-2 text-center">
+          <div className="w-24 h-24 rounded-full bg-[#EFEBF2] flex items-center justify-center">
+            <span className="text-[#ADA3BC] text-2xl">+</span>
           </div>
-          <p className="text-sm text-[#B8AFA5]">More coming soon</p>
+          <p className="text-sm text-[#ADA3BC]">More coming soon</p>
         </div>
       </div>
     </div>
@@ -302,19 +302,19 @@ function TeamCarousel() {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#FBF7F2] font-sans text-[#2F2F2F]">
+    <div className="min-h-screen bg-[#F5F2F7] font-sans text-[#2E2443]">
 
       {/* Nav */}
-      <nav className="sticky top-0 z-50 bg-[#FBF7F2]/90 backdrop-blur-sm border-b border-[#EAE4DB]">
+      <nav className="sticky top-0 z-50 bg-[#F5F2F7]/90 backdrop-blur-sm border-b border-[#E6E0EC]">
         <div className="mx-auto max-w-6xl px-6 h-14 flex items-center justify-between">
           <SlingshotLogo size="sm" />
           <div className="hidden sm:flex items-center gap-7">
-            <a href="#product"   className="text-xs text-[#9B9086] hover:text-[#2F2F2F] transition-colors">See it in action</a>
-            <a href="#advocates" className="text-xs text-[#9B9086] hover:text-[#2F2F2F] transition-colors">For professionals</a>
-            <a href="#about"     className="text-xs text-[#9B9086] hover:text-[#2F2F2F] transition-colors">About</a>
-            <a href={SIGNIN_URL} className="text-xs font-semibold text-[#D97706] hover:text-[#B45309] transition-colors">Sign in</a>
+            <a href="#product"   className="text-xs text-[#6E6290] hover:text-[#2E2443] transition-colors">See it in action</a>
+            <a href="#advocates" className="text-xs text-[#6E6290] hover:text-[#2E2443] transition-colors">For professionals</a>
+            <a href="#about"     className="text-xs text-[#6E6290] hover:text-[#2E2443] transition-colors">About</a>
+            <a href={SIGNIN_URL} className="text-xs font-semibold text-[#5B3F8C] hover:text-[#48306F] transition-colors">Sign in</a>
           </div>
-          <a href={SIGNIN_URL} className="sm:hidden text-xs text-[#9B9086] hover:text-[#2F2F2F] transition-colors">Sign in</a>
+          <a href={SIGNIN_URL} className="sm:hidden text-xs text-[#6E6290] hover:text-[#2E2443] transition-colors">Sign in</a>
         </div>
       </nav>
 
@@ -327,7 +327,7 @@ export default function HomePage() {
         <div className="grid lg:grid-cols-[minmax(0,1fr)_22rem] gap-10 lg:gap-16 items-start">
           {/* Promise and action */}
           <div>
-            <p className="text-lg text-[#4B4540] leading-relaxed max-w-md mb-8">
+            <p className="text-lg text-[#4A3F5C] leading-relaxed max-w-md mb-8">
               Upload the IEP. Log what you see at home. Walk into the meeting with a record
               instead of a worry.
             </p>
@@ -337,22 +337,22 @@ export default function HomePage() {
                 href={REVIEW_URL}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center justify-center rounded-lg px-6 h-12 text-sm font-semibold bg-[#D97706] text-white hover:bg-[#B45309] transition-colors"
+                className="inline-flex items-center justify-center rounded-lg px-6 h-12 text-sm font-semibold bg-[#5B3F8C] text-white hover:bg-[#48306F] transition-colors"
               >
                 Get a free IEP review
               </a>
               <a
                 href={SIGNIN_URL}
-                className="inline-flex items-center justify-center rounded-lg px-6 h-12 text-sm font-semibold border border-[#E8DFD0] text-[#6B6B6B] hover:text-[#2F2F2F] hover:border-[#C4B9A8] transition-colors"
+                className="inline-flex items-center justify-center rounded-lg px-6 h-12 text-sm font-semibold border border-[#E2DCE8] text-[#5A5068] hover:text-[#2E2443] hover:border-[#B7AEC4] transition-colors"
               >
                 Or start free on your own
               </a>
             </div>
 
-            <p className="mt-5 text-xs text-[#9B9086] leading-relaxed max-w-md">
+            <p className="mt-5 text-xs text-[#6E6290] leading-relaxed max-w-md">
               Your child&rsquo;s documents stay private to your account. We never sell them or
               share them for marketing.{' '}
-              <Link href="/privacy" className="underline hover:text-[#6B6B6B]">
+              <Link href="/privacy" className="underline hover:text-[#5A5068]">
                 Privacy Policy
               </Link>
               .
@@ -360,8 +360,8 @@ export default function HomePage() {
           </div>
 
           {/* Who is behind this */}
-          <aside className="w-full lg:w-[22rem] bg-white rounded-2xl border border-[#E8DFD0] p-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#9B9086] mb-4">
+          <aside className="w-full lg:w-[22rem] bg-white rounded-2xl border border-[#E2DCE8] p-5">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#6E6290] mb-4">
               Built by
             </p>
             <div className="space-y-4">
@@ -372,8 +372,8 @@ export default function HomePage() {
                   className="w-16 h-16 rounded-full object-cover shrink-0"
                 />
                 <div>
-                  <p className="text-sm font-semibold text-[#2F2F2F] leading-snug">Rob Martin</p>
-                  <p className="text-sm text-[#6B6B6B] leading-snug mt-0.5">
+                  <p className="text-sm font-semibold text-[#2E2443] leading-snug">Rob Martin</p>
+                  <p className="text-sm text-[#5A5068] leading-snug mt-0.5">
                     BCASE-certified special education advocate, and the parent of a child with a
                     disability.
                   </p>
@@ -386,10 +386,10 @@ export default function HomePage() {
                   className="w-16 h-16 rounded-full object-cover shrink-0"
                 />
                 <div>
-                  <p className="text-sm font-semibold text-[#2F2F2F] leading-snug">
+                  <p className="text-sm font-semibold text-[#2E2443] leading-snug">
                     Maddie Magnusson
                   </p>
-                  <p className="text-sm text-[#6B6B6B] leading-snug mt-0.5">
+                  <p className="text-sm text-[#5A5068] leading-snug mt-0.5">
                     Social-emotional learning specialist. More than 50 IEP meetings across DC,
                     Maryland, and Virginia.
                   </p>
@@ -401,7 +401,7 @@ export default function HomePage() {
       </section>
 
       {/* Product showcase */}
-      <section id="product" className="border-t border-[#EAE4DB] py-20 bg-white">
+      <section id="product" className="border-t border-[#E6E0EC] py-20 bg-white">
         <div className="mx-auto max-w-5xl px-6">
 
           {/* Web app carousel */}
@@ -410,8 +410,8 @@ export default function HomePage() {
           </div>
 
           {/* Feature: Mobile — parent observations */}
-          <div className="border-t border-[#F0EBE3] pt-20">
-            <p className="text-sm font-bold uppercase tracking-widest text-[#9FB7C8] mb-3">Only in the mobile app</p>
+          <div className="border-t border-[#EFEBF2] pt-20">
+            <p className="text-sm font-bold uppercase tracking-widest text-[#6E6290] mb-3">Only in the mobile app</p>
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
               <p className="text-2xl font-bold leading-snug max-w-md">You know your child better than anyone in that room.</p>
               <TextMeForm />
@@ -421,12 +421,12 @@ export default function HomePage() {
               {/* Two phones */}
               <div className="flex gap-5 shrink-0">
                 {/* Phone 1: logging */}
-                <div className="w-[200px] rounded-[36px] border-4 border-[#2D2A26] overflow-hidden shadow-xl bg-[#FAF7F2]">
+                <div className="w-[200px] rounded-[36px] border-4 border-[#2E2443] overflow-hidden shadow-xl bg-[#F5F2F7]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/mobile/log.png" alt="Slingshot daily goal logging screen" className="w-full block" />
                 </div>
                 {/* Phone 2: meeting prep */}
-                <div className="w-[200px] rounded-[36px] border-4 border-[#2D2A26] overflow-hidden shadow-xl bg-[#FAF7F2]">
+                <div className="w-[200px] rounded-[36px] border-4 border-[#2E2443] overflow-hidden shadow-xl bg-[#F5F2F7]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/mobile/prep.png" alt="Slingshot mobile meeting prep screen" className="w-full block" />
                 </div>
@@ -434,16 +434,16 @@ export default function HomePage() {
 
               {/* Copy */}
               <div className="space-y-6 max-w-sm pt-2">
-                <p className="text-sm text-[#6B6B6B] leading-relaxed">
+                <p className="text-sm text-[#5A5068] leading-relaxed">
                   The school team has their part of the picture. Your daily observations complete it. Log what you notice: what's improving, what's still hard, what you want the team to know.
                 </p>
                 <div>
                   <p className="text-sm font-semibold mb-1">Your observations, connected to their goals.</p>
-                  <p className="text-sm text-[#6B6B6B] leading-relaxed">Slingshot maps your notes to IEP goals over time, so you don't just show up with feelings. You show up with a record.</p>
+                  <p className="text-sm text-[#5A5068] leading-relaxed">Slingshot maps your notes to IEP goals over time, so you don't just show up with feelings. You show up with a record.</p>
                 </div>
                 <div>
                   <p className="text-sm font-semibold mb-1">The evidence that changes the IEP.</p>
-                  <p className="text-sm text-[#6B6B6B] leading-relaxed">Parent insight, trended and in context, is almost always the gap in the room. Slingshot helps you fill it.</p>
+                  <p className="text-sm text-[#5A5068] leading-relaxed">Parent insight, trended and in context, is almost always the gap in the room. Slingshot helps you fill it.</p>
                 </div>
               </div>
             </div>
@@ -453,10 +453,10 @@ export default function HomePage() {
       </section>
 
       {/* Advocates / professionals */}
-      <section id="advocates" className="bg-[#FDFBF8] border-t border-[#EAE4DB] py-20">
+      <section id="advocates" className="bg-[#FAF8FB] border-t border-[#E6E0EC] py-20">
         <div className="mx-auto max-w-6xl px-6">
           <p className="text-2xl font-bold mb-4 max-w-sm leading-snug">For advocates, teachers, or professionals.</p>
-          <p className="text-base text-[#6B6B6B] leading-relaxed max-w-sm mb-6">
+          <p className="text-base text-[#5A5068] leading-relaxed max-w-sm mb-6">
             If you carry a caseload of families through IEPs, we want to build around how you already work. Leave your email and Rob will reach out personally.
           </p>
           <ProContactForm className="max-w-sm" />
@@ -464,10 +464,10 @@ export default function HomePage() {
       </section>
 
       {/* About — team carousel */}
-      <section id="about" className="border-t border-[#EAE4DB] py-20">
+      <section id="about" className="border-t border-[#E6E0EC] py-20">
         <div className="mx-auto max-w-6xl px-6">
           <p className="text-2xl font-bold mb-2">We've been in your seat.</p>
-          <p className="text-sm text-[#9B9086] mb-8">The team that built Slingshot has sat on both sides of the IEP table.</p>
+          <p className="text-sm text-[#6E6290] mb-8">The team that built Slingshot has sat on both sides of the IEP table.</p>
           <TeamCarousel />
         </div>
       </section>
