@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { Atkinson_Hyperlegible } from 'next/font/google';
 import './globals.css';
 import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   title: 'Slingshot IEP',
-  description: 'Upload your child\'s IEP, log what you see at home, and walk into the meeting with a record instead of a worry. Built by a BCASE-certified special education advocate.',
+  description: 'Upload your child\'s IEP, log what you notice at home, and walk into the meeting with a record tied to each goal. Built by a BCASE-certified special education advocate.',
   openGraph: {
     title: 'Slingshot IEP',
     description: 'No parent should walk into an IEP meeting alone.',
@@ -15,15 +15,17 @@ export const metadata: Metadata = {
   },
 };
 
-const jakarta = Plus_Jakarta_Sans({
+// Atkinson Hyperlegible: designed by the Braille Institute for readers with low vision.
+const atkinson = Atkinson_Hyperlegible({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-jakarta',
+  weight: ['400', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-sans',
 });
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={jakarta.variable}>
+    <html lang="en" className={atkinson.variable}>
       <body className="min-h-screen antialiased flex flex-col font-sans bg-[#F5F2F7]">
         <div className="flex-1">{children}</div>
         <footer className="border-t border-[#E2DCE8] px-6 py-5">
