@@ -24,15 +24,15 @@ const jakarta = Plus_Jakarta_Sans({
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={jakarta.variable}>
-      <body className="min-h-screen antialiased flex flex-col font-sans bg-[#FBF7F2]">
+      <body className="min-h-screen antialiased flex flex-col font-sans bg-[#F5F2F7]">
         <div className="flex-1">{children}</div>
-        <footer className="border-t border-[#E8DFD0] px-6 py-5">
-          <div className="mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-3 text-xs text-[#6B6B6B]">
+        <footer className="border-t border-[#E2DCE8] px-6 py-5">
+          <div className="mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-3 text-xs text-[#5A5068]">
             <span>2026 Slingshot Labs Benefit LLC</span>
             <div className="flex gap-5">
-              <a href="/privacy"          className="hover:text-[#2F2F2F] transition-colors">Privacy Policy</a>
-              <a href="/terms"            className="hover:text-[#2F2F2F] transition-colors">Terms of Use</a>
-              <a href="mailto:hello@slingshotiep.com" className="hover:text-[#2F2F2F] transition-colors">Contact</a>
+              <a href="/privacy"          className="hover:text-[#2E2443] transition-colors">Privacy Policy</a>
+              <a href="/terms"            className="hover:text-[#2E2443] transition-colors">Terms of Use</a>
+              <a href="mailto:hello@slingshotiep.com" className="hover:text-[#2E2443] transition-colors">Contact</a>
             </div>
           </div>
         </footer>

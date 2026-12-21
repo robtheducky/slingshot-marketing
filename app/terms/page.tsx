@@ -10,16 +10,16 @@ export const metadata: Metadata = {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="pt-10 first:pt-0">
-      <h2 className="text-xl font-bold text-[#2F2F2F] mb-3">{title}</h2>
-      <div className="space-y-4 text-sm text-[#4B4540] leading-relaxed">{children}</div>
+      <h2 className="text-xl font-bold text-[#2E2443] mb-3">{title}</h2>
+      <div className="space-y-4 text-sm text-[#4A3F5C] leading-relaxed">{children}</div>
     </section>
   );
 }
 
 export default function TermsOfUsePage() {
   return (
-    <div className="min-h-screen bg-[#FBF7F2] font-sans text-[#2F2F2F]">
-      <nav className="sticky top-0 z-50 bg-[#FBF7F2]/90 backdrop-blur-sm border-b border-[#EAE4DB]">
+    <div className="min-h-screen bg-[#F5F2F7] font-sans text-[#2E2443]">
+      <nav className="sticky top-0 z-50 bg-[#F5F2F7]/90 backdrop-blur-sm border-b border-[#E6E0EC]">
         <div className="mx-auto max-w-6xl px-6 h-14 flex items-center">
           <Link href="/"><SlingshotLogo size="sm" /></Link>
         </div>
@@ -27,7 +27,7 @@ export default function TermsOfUsePage() {
 
       <div className="mx-auto max-w-3xl px-6 py-16">
         <h1 className="text-3xl font-extrabold tracking-tight mb-2">Terms of Use</h1>
-        <p className="text-sm text-[#9B9086] mb-10">Last updated July 31, 2026</p>
+        <p className="text-sm text-[#6E6290] mb-10">Last updated July 31, 2026</p>
 
         <Section title="Agreement to these terms">
           <p>
@@ -66,7 +66,7 @@ export default function TermsOfUsePage() {
           <p>
             Message frequency varies. Message and data rates may apply. Reply STOP at any time to
             unsubscribe, or HELP for help. Carriers are not liable for delayed or undelivered messages. See
-            our <Link href="/privacy" className="text-[#D97706] hover:text-[#B45309] underline">Privacy Policy</Link> for
+            our <Link href="/privacy" className="text-[#5B3F8C] hover:text-[#48306F] underline">Privacy Policy</Link> for
             how we handle your phone number and other information.
           </p>
         </Section>

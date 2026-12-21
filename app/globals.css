@@ -4,13 +4,13 @@
 
 :root {
   color-scheme: light;
-  --bg-warm:    #FBF7F2;
-  --bg-surface: #FDFBF8;
-  --action:     #D97706;
-  --action-hover: #B45309;
-  --border-warm: #E8DFD0;
-  --text-dark:  #2F2F2F;
-  --text-muted: #6B6B6B;
+  --bg-warm:    #F5F2F7;
+  --bg-surface: #FAF8FB;
+  --action:     #5B3F8C;
+  --action-hover: #48306F;
+  --border-warm: #E2DCE8;
+  --text-dark:  #2E2443;
+  --text-muted: #5A5068;
 }
 
 html, body { height: 100%; }
