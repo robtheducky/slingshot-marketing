@@ -320,7 +320,6 @@ export default function HomePage() {
               Try it free
               <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </a>
-            <p className="mt-3 text-sm text-[#5A5068]">Upload your IEP and prepare for the meeting free. No card needed.</p>
             <p className="mt-6 text-xs text-[#6E6290] leading-relaxed">
               Your child&rsquo;s documents stay private to your account. We never sell them or
               share them for marketing.{' '}
@@ -409,10 +408,9 @@ export default function HomePage() {
               <h3 className="mt-1 text-xl font-bold">Plus <span className="text-base font-semibold text-[#5A5068]">$9.99 a month</span></h3>
               <ul className="mt-4 space-y-2 text-sm text-[#4A3F5C] leading-relaxed flex-1">
                 <li>Everything in Free</li>
-                <li>Reads each progress report, test result, and evaluation you add</li>
-                <li>Tells you when something is worth raising with the team, with a letter ready to send</li>
+                <li>Watches every progress report all year and flags what is worth raising</li>
               </ul>
-              <p className="mt-6 text-xs text-[#6E6290] leading-relaxed">Free until two weeks after Slingshot reads your next progress report from school, four months at most. No card needed. Free for families who qualify for free or reduced price school lunch.</p>
+              <p className="mt-6 text-xs text-[#6E6290] leading-relaxed">Free trial, no card needed. Free for families who qualify for free or reduced price school lunch.</p>
             </div>
             <div className="rounded-2xl border border-dashed border-[#D5CCE0] bg-[#FAF8FB] p-6 flex flex-col">
               <p className="text-sm font-semibold text-[#6E6290]">Advocates</p>
