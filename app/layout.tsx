@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Atkinson_Hyperlegible } from 'next/font/google';
+import { Atkinson_Hyperlegible, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { Analytics } from '@vercel/analytics/next';
 
@@ -23,9 +23,17 @@ const atkinson = Atkinson_Hyperlegible({
   variable: '--font-sans',
 });
 
+// Plus Jakarta Sans for headings: the app's own display face, so the site and
+// the product read as one thing. Body text stays Atkinson Hyperlegible.
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-display',
+});
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={atkinson.variable}>
+    <html lang="en" className={`${atkinson.variable} ${jakarta.variable}`}>
       <body className="min-h-screen antialiased flex flex-col font-sans bg-[#F5F2F7]">
         <div className="flex-1">{children}</div>
         <footer className="border-t border-[#E2DCE8] px-6 py-5">

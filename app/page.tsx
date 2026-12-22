@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import SlingshotLogo from '@/components/SlingshotLogo';
 
@@ -8,8 +8,6 @@ import SlingshotLogo from '@/components/SlingshotLogo';
 // email sign-in to anyone signed out. track=iep attributes the sign-up.
 const SIGNIN_URL = 'https://app.slingshotiep.com/iep?track=iep';
 
-// Google Calendar appointment schedule for Rob's free 30-minute IEP reviews.
-const REVIEW_URL = 'https://calendar.app.google/YYXzftM3awYo9f5E7';
 
 function TextMeForm({ className = '' }: { className?: string }) {
   const [phone, setPhone] = useState('');
@@ -127,6 +125,7 @@ type Feature = {
   screenshot: string;
   alt: string;
   mobileScreenshot?: string;
+  clip?: string;
 };
 
 const FEATURES: Feature[] = [
@@ -134,14 +133,16 @@ const FEATURES: Feature[] = [
     heading: 'Read your child\u2019s IEP in plain language.',
     body: 'Upload it and Slingshot reads it back to you: every goal, service, and accommodation, in plain language, with the page each one came from. No more flipping through 24 loose pages the night before.',
     cta: 'Try it with your IEP',
-    screenshot: '/web/screenshot-confirm-iep.png',
+    screenshot: '/clips/plain-poster.png',
+    clip: '/clips/plain.mp4',
     alt: 'Slingshot showing an IEP\u2019s accommodations in plain language',
   },
   {
     heading: 'You deserve to feel all caught up.',
     body: 'Progress reports arrive on the school\'s schedule, therapy updates on another, and email whenever someone remembers. Slingshot pulls them into one place: what is done, what is next, and what your advocate asked for.',
     cta: 'Try it with your IEP',
-    screenshot: '/web/screenshot-chaos-dashboard.png',
+    screenshot: '/clips/caughtup-poster.png',
+    clip: '/clips/caughtup.mp4',
     alt: 'Slingshot home showing the next step and the list of tasks before the meeting',
   },
   {
@@ -158,6 +159,31 @@ function Screenshot({ src, alt, className = '' }: { src: string; alt: string; cl
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={src} alt={alt} className={`block w-full rounded-md border border-[#DDD5E6] bg-white ${className}`} />
+  );
+}
+
+// A looping product clip in a browser frame. Readers who ask for reduced
+// motion get the clip's first frame as a still image.
+function ProductClip({ src, poster, alt, className = '' }: { src: string; poster: string; alt: string; className?: string }) {
+  const [still, setStill] = useState(false);
+  useEffect(() => {
+    setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
+  return (
+    <div className={`rounded-xl border border-[#DDD5E6] bg-white shadow-[0_24px_60px_-20px_rgba(46,36,67,0.35)] overflow-hidden ${className}`}>
+      <div className="flex items-center gap-1.5 px-3.5 h-8 border-b border-[#EFEBF2] bg-[#FAF8FB]" aria-hidden="true">
+        <span className="w-2.5 h-2.5 rounded-full bg-[#E2DCE8]" />
+        <span className="w-2.5 h-2.5 rounded-full bg-[#E2DCE8]" />
+        <span className="w-2.5 h-2.5 rounded-full bg-[#E2DCE8]" />
+        <span className="ml-3 text-[11px] text-[#8A80A0]">app.slingshotiep.com</span>
+      </div>
+      {still ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={poster} alt={alt} className="block w-full" />
+      ) : (
+        <video src={src} poster={poster} autoPlay muted loop playsInline aria-label={alt} className="block w-full" />
+      )}
+    </div>
   );
 }
 
@@ -185,6 +211,8 @@ function FeatureList() {
               <Screenshot src={f.mobileScreenshot} alt="Slingshot mobile app" className="!w-[28%] shrink-0" />
               <Screenshot src={f.screenshot} alt={f.alt} className="flex-1 !w-auto min-w-0" />
             </div>
+          ) : f.clip ? (
+            <ProductClip src={f.clip} poster={f.screenshot} alt={f.alt} className={i % 2 === 1 ? 'lg:order-1' : ''} />
           ) : (
             <Screenshot src={f.screenshot} alt={f.alt} className={i % 2 === 1 ? 'lg:order-1' : ''} />
           )}
@@ -263,47 +291,37 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-6 h-14 flex items-center justify-between">
           <SlingshotLogo size="sm" />
           <div className="hidden sm:flex items-center gap-7">
-            <a href="#product"   className="text-xs text-[#6E6290] hover:text-[#2E2443] transition-colors">See it in action</a>
-            <a href="#advocates" className="text-xs text-[#6E6290] hover:text-[#2E2443] transition-colors">For professionals</a>
-            <a href="#about"     className="text-xs text-[#6E6290] hover:text-[#2E2443] transition-colors">About</a>
-            <a href={SIGNIN_URL} className="text-xs font-semibold text-[#5B3F8C] hover:text-[#48306F] transition-colors">Sign in</a>
+            <a href="#product"   className="text-sm text-[#6E6290] hover:text-[#2E2443] transition-colors">For families</a>
+            <a href="#advocates" className="text-sm text-[#6E6290] hover:text-[#2E2443] transition-colors">For advocates</a>
+            <a href="#pricing"   className="text-sm text-[#6E6290] hover:text-[#2E2443] transition-colors">Pricing</a>
+            <a href={SIGNIN_URL} className="text-sm text-[#6E6290] hover:text-[#2E2443] transition-colors">Sign in</a>
+            <a href={SIGNIN_URL} className="inline-flex items-center rounded-lg px-4 h-9 text-sm font-semibold bg-[#5B3F8C] text-white hover:bg-[#48306F] transition-colors">Try it free</a>
           </div>
-          <a href={SIGNIN_URL} className="sm:hidden text-xs text-[#6E6290] hover:text-[#2E2443] transition-colors">Sign in</a>
+          <a href={SIGNIN_URL} className="sm:hidden inline-flex items-center rounded-lg px-3.5 h-9 text-sm font-semibold bg-[#5B3F8C] text-white">Try it free</a>
         </div>
       </nav>
 
       {/* Hero */}
-      <section className="mx-auto max-w-5xl px-6 pt-16 sm:pt-20 pb-24">
-        <h1 className="text-5xl sm:text-6xl font-bold leading-[1.08] text-balance max-w-3xl mb-10">
+      <section className="mx-auto max-w-6xl px-6 pt-14 sm:pt-16 pb-20">
+        <h1 className="text-5xl sm:text-6xl font-extrabold leading-[1.05] text-balance max-w-3xl mb-10">
           No parent should walk into an IEP meeting alone.
         </h1>
 
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_22rem] gap-10 lg:gap-16 items-start">
-          {/* Promise and action */}
-          <div>
-            <p className="text-lg text-[#4A3F5C] leading-relaxed max-w-md mb-8">
+        <div className="grid lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] gap-10 lg:gap-14 items-start">
+          <div className="lg:pt-4">
+            <p className="text-lg text-[#4A3F5C] leading-relaxed mb-8">
               Upload the IEP and log what you notice at home. Slingshot ties your notes to each
               goal, so you walk into the meeting with a record.
             </p>
-
-            <div className="flex flex-col sm:flex-row gap-3 max-w-md">
-              <a
-                href={REVIEW_URL}
-                target="_blank"
-                rel="noopener"
-                className="inline-flex items-center justify-center rounded-lg px-6 h-12 text-sm font-semibold bg-[#5B3F8C] text-white hover:bg-[#48306F] transition-colors"
-              >
-                Get a free IEP review
-              </a>
-              <a
-                href={SIGNIN_URL}
-                className="inline-flex items-center justify-center rounded-lg px-6 h-12 text-sm font-semibold border border-[#E2DCE8] text-[#5A5068] hover:text-[#2E2443] hover:border-[#B7AEC4] transition-colors"
-              >
-                Or start free on your own
-              </a>
-            </div>
-
-            <p className="mt-5 text-xs text-[#6E6290] leading-relaxed max-w-md">
+            <a
+              href={SIGNIN_URL}
+              className="inline-flex items-center justify-center gap-2 rounded-lg px-7 h-12 text-base font-semibold bg-[#5B3F8C] text-white hover:bg-[#48306F] transition-colors"
+            >
+              Try it free
+              <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <p className="mt-3 text-sm text-[#5A5068]">Upload your IEP and prepare for the meeting free. No card needed.</p>
+            <p className="mt-6 text-xs text-[#6E6290] leading-relaxed">
               Your child&rsquo;s documents stay private to your account. We never sell them or
               share them for marketing.{' '}
               <Link href="/privacy" className="underline hover:text-[#5A5068]">
@@ -313,42 +331,11 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Who is behind this */}
-          <aside className="w-full lg:w-[22rem] bg-white rounded-2xl border border-[#E2DCE8] p-5">
-            <p className="text-sm font-bold text-[#2E2443] mb-4">Built by</p>
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <img
-                  src="/team/rob-martin.jpg"
-                  alt="Rob Martin"
-                  className="w-16 h-16 rounded-full object-cover shrink-0"
-                />
-                <div>
-                  <p className="text-sm font-semibold text-[#2E2443] leading-snug">Rob Martin</p>
-                  <p className="text-sm text-[#5A5068] leading-snug mt-0.5">
-                    BCASE-certified special education advocate, and the parent of a child with a
-                    disability.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <img
-                  src="/team/maddie-magnusson.jpg"
-                  alt="Maddie Magnusson"
-                  className="w-16 h-16 rounded-full object-cover shrink-0"
-                />
-                <div>
-                  <p className="text-sm font-semibold text-[#2E2443] leading-snug">
-                    Maddie Magnusson
-                  </p>
-                  <p className="text-sm text-[#5A5068] leading-snug mt-0.5">
-                    Social-emotional learning specialist. More than 50 IEP meetings across DC,
-                    Maryland, and Virginia.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </aside>
+          <ProductClip
+            src="/clips/hero.mp4"
+            poster="/clips/hero-poster.png"
+            alt="A parent rates an IEP goal, adds a note from home, and gets a meeting agenda that quotes the IEP"
+          />
         </div>
       </section>
 
@@ -402,10 +389,46 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Advocates / professionals */}
+      {/* Pricing */}
+      <section id="pricing" className="border-t border-[#E6E0EC] py-20">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-10">Pricing</h2>
+          <div className="grid gap-5 md:grid-cols-3">
+            <div className="rounded-2xl border border-[#E2DCE8] bg-white p-6 flex flex-col">
+              <p className="text-sm font-semibold text-[#6E6290]">Families</p>
+              <h3 className="mt-1 text-xl font-bold">Free</h3>
+              <ul className="mt-4 space-y-2 text-sm text-[#4A3F5C] leading-relaxed flex-1">
+                <li>Upload your child&rsquo;s IEP</li>
+                <li>Read it in plain language, with the page each part came from</li>
+                <li>Prepare for every meeting with an agenda and talking points</li>
+              </ul>
+              <a href={SIGNIN_URL} className="mt-6 inline-flex items-center justify-center rounded-lg h-11 text-sm font-semibold bg-[#5B3F8C] text-white hover:bg-[#48306F] transition-colors">Try it free</a>
+            </div>
+            <div className="rounded-2xl border border-[#5B3F8C] bg-white p-6 flex flex-col">
+              <p className="text-sm font-semibold text-[#6E6290]">Families</p>
+              <h3 className="mt-1 text-xl font-bold">Plus <span className="text-base font-semibold text-[#5A5068]">$9.99 a month</span></h3>
+              <ul className="mt-4 space-y-2 text-sm text-[#4A3F5C] leading-relaxed flex-1">
+                <li>Everything in Free</li>
+                <li>Reads each progress report, test result, and evaluation you add</li>
+                <li>Tells you when something is worth raising with the team, with a letter ready to send</li>
+              </ul>
+              <p className="mt-6 text-xs text-[#6E6290] leading-relaxed">Free until two weeks after Slingshot reads your next progress report from school, four months at most. No card needed. Free for families who qualify for free or reduced price school lunch.</p>
+            </div>
+            <div className="rounded-2xl border border-dashed border-[#D5CCE0] bg-[#FAF8FB] p-6 flex flex-col">
+              <p className="text-sm font-semibold text-[#6E6290]">Advocates</p>
+              <h3 className="mt-1 text-xl font-bold">Coming 2027</h3>
+              <p className="mt-4 text-sm text-[#4A3F5C] leading-relaxed flex-1">A case file for every family on your caseload, built from the documents they share with you.</p>
+              <a href="#advocates" className="mt-6 inline-flex items-center justify-center rounded-lg h-11 text-sm font-semibold border border-[#E2DCE8] text-[#5A5068] hover:text-[#2E2443] hover:border-[#B7AEC4] transition-colors">Get in touch</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Advocates */}
       <section id="advocates" className="bg-[#FAF8FB] border-t border-[#E6E0EC] py-20">
         <div className="mx-auto max-w-6xl px-6">
-          <h2 className="text-2xl sm:text-3xl font-bold mb-4 max-w-sm leading-snug">For advocates, teachers, or professionals.</h2>
+          <span className="inline-block rounded-full bg-[#F3EEF9] px-3 py-1 text-xs font-semibold text-[#5B3F8C] mb-4">Coming 2027</span>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4 max-w-sm leading-snug">For advocates.</h2>
           <p className="text-base text-[#5A5068] leading-relaxed max-w-sm mb-6">
             If you carry a caseload of families through IEPs, we want to build around how you already work. Leave your email and Rob will reach out personally.
           </p>
