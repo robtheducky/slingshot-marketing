@@ -139,10 +139,10 @@ const FEATURES: Feature[] = [
   },
   {
     heading: 'You deserve to feel all caught up.',
-    body: 'Progress reports arrive on the school\'s schedule, therapy updates on another, and email whenever someone remembers. Slingshot pulls them into one status you can trust. When it says Looking good, it means it.',
+    body: 'Progress reports arrive on the school\'s schedule, therapy updates on another, and email whenever someone remembers. Slingshot pulls them into one place: what is done, what is next, and what your advocate asked for.',
     cta: 'Try it with your IEP',
     screenshot: '/web/screenshot-chaos-dashboard.png',
-    alt: 'Slingshot dashboard bringing progress reports and therapy updates together',
+    alt: 'Slingshot home showing the next step and the list of tasks before the meeting',
   },
   {
     heading: 'What you see at home belongs in the meeting.',
@@ -150,7 +150,7 @@ const FEATURES: Feature[] = [
     cta: 'Build your story',
     screenshot: '/web/screenshot-your-story-web.png',
     mobileScreenshot: '/web/screenshot-your-story-mobile.png',
-    alt: 'Slingshot meeting prep built from a parent\u2019s observations',
+    alt: 'Slingshot meeting prep asking a parent how a goal looks at home',
   },
 ];
 
@@ -167,7 +167,7 @@ function FeatureList() {
       {FEATURES.map((f, i) => (
         <div
           key={f.heading}
-          className="grid gap-8 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-14 items-start"
+          className={`grid gap-8 lg:gap-14 items-start ${i % 2 === 1 ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]' : 'lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]'}`}
         >
           <div className={i % 2 === 1 ? 'lg:order-2' : ''}>
             <h2 className="text-2xl sm:text-3xl font-bold leading-snug mb-4">{f.heading}</h2>
@@ -373,12 +373,12 @@ export default function HomePage() {
                 {/* Phone 1: logging */}
                 <div className="w-[200px] rounded-[36px] border-4 border-[#2E2443] overflow-hidden shadow-xl bg-[#F5F2F7]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/mobile/log.png" alt="Slingshot daily goal logging screen" className="w-full block" />
+                  <img src="/mobile/log.png" alt="Slingshot goal check-in with a parent’s note from home" className="w-full block" />
                 </div>
                 {/* Phone 2: meeting prep */}
                 <div className="w-[200px] rounded-[36px] border-4 border-[#2E2443] overflow-hidden shadow-xl bg-[#F5F2F7]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/mobile/prep.png" alt="Slingshot mobile meeting prep screen" className="w-full block" />
+                  <img src="/mobile/prep.png" alt="Slingshot meeting agenda with a talking point quoting the IEP" className="w-full block" />
                 </div>
               </div>
 
