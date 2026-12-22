@@ -22,7 +22,7 @@ export default function SlingshotLogo({
         </g>
         <circle cx="28" cy="30" r="4" fill="#D97706" />
       </svg>
-      <span className={`font-sans font-extrabold tracking-tight text-[#2E2443] ${sizeStyles[size]}`}>
+      <span className={`font-display font-extrabold tracking-tight text-[#2E2443] ${sizeStyles[size]}`}>
         slingshot
       </span>
     </span>
